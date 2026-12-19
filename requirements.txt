@@ -1,0 +1,7 @@
+fastapi
+pydantic
+reportlab
+xlsxwriter
+Pillow
+playwright
+pytest

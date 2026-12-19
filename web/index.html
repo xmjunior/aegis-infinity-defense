@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AEGIS INFINITY DEFENSE ENTERPRISE</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath fill='%230ea5e9' d='M32 4 56 16v32L32 60 8 48V16z'/%3E%3Cpath fill='%230f172a' d='M32 17l15 8.5v17L32 51l-15-8.5v-17z'/%3E%3Cpath fill='%2338bdf8' d='M32 26l7 4v8l-7 4-7-4v-8z'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/assets/styles.css">
+</head>
+<body data-theme="light" data-language="es">
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 48 48"><path d="M24 5 40 14v20L24 43 8 34V14z" fill="currentColor" opacity=".18"/><path d="M24 12l12 7v14l-12 7-12-7V19z" fill="currentColor"/><path d="M24 19l5 3v6l-5 3-5-3v-6z" fill="#fff"/></svg>
+        </div>
+        <div>
+          <strong>AEGIS INFINITY</strong>
+          <small>Defense Enterprise</small>
+        </div>
+      </div>
+      <nav class="nav" id="nav"></nav>
+      <div class="sidebar-footer">
+        <span>Mario Belmonte Consulting Group</span>
+        <small id="sidebar-edition">Enterprise Edition · v2.1.0</small>
+      </div>
+    </aside>
+    <div class="main-area">
+      <header class="topbar">
+        <button class="icon-button" id="menu-toggle" aria-label="Menu">
+          <svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </button>
+        <div class="search-wrap">
+          <svg viewBox="0 0 24 24"><path d="M11 4a7 7 0 1 0 4.9 12L20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          <input id="search" type="search" placeholder="Buscar" autocomplete="off">
+        </div>
+        <div class="topbar-actions">
+          <span class="edition-badge" id="edition-badge" title="Edición y despliegue activo">ENTERPRISE · PRIVADO</span>
+          <div class="segmented" id="language-switch">
+            <button data-lang="es">ES</button>
+            <button data-lang="pt">PT</button>
+            <button data-lang="en">EN</button>
+          </div>
+          <button class="icon-button" id="theme-toggle" aria-label="Theme">
+            <svg viewBox="0 0 24 24"><path d="M12 4V2m0 20v-2m8-8h2M2 12h2m13.65-5.65 1.42-1.42M4.93 19.07l1.42-1.42m11.3 1.42 1.42 1.42M4.93 4.93l1.42 1.42" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+          </button>
+          <button class="primary-button" id="new-evaluation">
+            <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+            <span>Nueva evaluación</span>
+          </button>
+        </div>
+      </header>
+      <main id="main"></main>
+      <footer class="statusbar">
+        <span id="status-service">AEGIS INFINITY DEFENSE ENTERPRISE v2.1.0</span>
+        <span id="status-data">Local SQLite</span>
+        <span id="status-time"></span>
+      </footer>
+    </div>
+  </div>
+  <dialog id="evaluation-dialog">
+    <form id="evaluation-form" class="evaluation-form">
+      <h2>Nueva evaluación defensiva</h2>
+      <label>Proyecto
+        <select id="evaluation-project" required></select>
+      </label>
+      <label>Sistema
+        <input id="evaluation-system" required>
+      </label>
+      <label>Módulo
+        <select id="evaluation-module">
+          <option value="audit">AEGIS Audit</option>
+          <option value="privacy">AEGIS Privacy</option>
+          <option value="agent_guard">AEGIS Agent Guard</option>
+          <option value="governance">AEGIS Governance</option>
+          <option value="evidence">AEGIS Evidence</option>
+          <option value="monitor">AEGIS Monitor</option>
+        </select>
+      </label>
+      <label>Perfil sectorial
+        <select id="evaluation-sector">
+          <option value="generic">AEGIS Enterprise Generic</option>
+          <option value="banking_fintech">AEGIS BANKING &amp; FINTECH</option>
+          <option value="insurance">AEGIS INSURANCE</option>
+          <option value="industrial">AEGIS INDUSTRIAL</option>
+          <option value="ai_development">AEGIS AI DEVELOPMENT</option>
+          <option value="msp_partners">AEGIS MSP &amp; PARTNERS</option>
+        </select>
+      </label>
+      <label>Configuración JSON
+        <textarea id="evaluation-payload" spellcheck="false"></textarea>
+      </label>
+      <div class="dialog-actions">
+        <button type="button" class="ghost-button" id="evaluation-cancel">Cancelar</button>
+        <button type="submit" class="primary-button">Evaluar</button>
+      </div>
+    </form>
+  </dialog>
+  <dialog id="remediation-dialog">
+    <div class="evaluation-form">
+      <h2 id="remediation-title">Plan de corrección</h2>
+      <div id="remediation-content" class="markdown"></div>
+      <div class="dialog-actions"><button type="button" class="primary-button" id="remediation-close">Cerrar</button></div>
+    </div>
+  </dialog>
+  <dialog id="wizard-dialog">
+    <form id="wizard-form" class="evaluation-form">
+      <h2 id="wizard-title">Asistente visual de evaluación</h2>
+      <p class="kpi-sub">Construye una configuración defensiva sin escribir JSON. El modo avanzado sigue disponible.</p>
+      <div class="grid two">
+        <label>Proyecto<select id="wizard-project" required></select></label>
+        <label>Sistema<input id="wizard-system" required></label>
+        <label>Módulo<select id="wizard-module"><option value="audit">AEGIS Audit</option><option value="privacy">AEGIS Privacy</option><option value="agent_guard">AEGIS Agent Guard</option><option value="governance">AEGIS Governance</option><option value="evidence">AEGIS Evidence</option><option value="monitor">AEGIS Monitor</option></select></label>
+        <label>Perfil sectorial<select id="wizard-sector"><option value="generic">Generic</option><option value="banking_fintech">Banking &amp; Fintech</option><option value="insurance">Insurance</option><option value="industrial">Industrial</option><option value="ai_development">AI Development</option><option value="msp_partners">MSP &amp; Partners</option></select></label>
+      </div>
+      <div class="grid two">
+        <label><input type="checkbox" id="wizard-rbac" checked> Control de acceso RBAC</label>
+        <label><input type="checkbox" id="wizard-masking" checked> Enmascaramiento DLP</label>
+        <label><input type="checkbox" id="wizard-encryption" checked> Cifrado en reposo</label>
+        <label><input type="checkbox" id="wizard-allowlist" checked> Lista blanca de herramientas</label>
+        <label><input type="checkbox" id="wizard-approval" checked> Aprobación humana</label>
+        <label><input type="checkbox" id="wizard-sandbox" checked> Sandbox de agentes</label>
+        <label><input type="checkbox" id="wizard-trace" checked> Trazabilidad de decisiones</label>
+        <label><input type="checkbox" id="wizard-tenant" checked> Aislamiento por cliente</label>
+      </div>
+      <div class="dialog-actions">
+        <button type="button" class="ghost-button" id="wizard-advanced">Modo avanzado JSON</button>
+        <button type="button" class="ghost-button" id="wizard-cancel">Cancelar</button>
+        <button type="submit" class="primary-button">Evaluar</button>
+      </div>
+    </form>
+  </dialog>
+  <dialog id="login-dialog">
+    <form id="login-form" class="evaluation-form">
+      <h2>Acceso local · AEGIS INFINITY DEFENSE</h2>
+      <label>Usuario<input id="login-username" autocomplete="username" required></label>
+      <label>Contraseña<input id="login-password" type="password" autocomplete="current-password" required></label>
+      <div class="dialog-actions"><button type="submit" class="primary-button">Entrar</button></div>
+      <p class="kpi-sub">Use the local administrator credentials configured at startup.</p>
+    </form>
+  </dialog>
+  <script src="/assets/app.js"></script>
+</body>
+</html>
